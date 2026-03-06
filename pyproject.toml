@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "batch-evenly"
+version = "0.1.0"
+description = "Evenly distribute items into batches"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Devin McCabe", email = "dmccabe@broadinstitute.org"},
+]
+keywords = ["batch", "distribute", "split", "partition"]
+
+[project.urls]
+Homepage = "https://github.com/broadinstitute/batch-evenly"
+Repository = "https://github.com/broadinstitute/batch-evenly"
+Issues = "https://github.com/broadinstitute/batch-evenly/issues"
+
+[project.optional-dependencies]
+pandas = [
+    "pandas>=1.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "ruff>=0.1.0",
+    "build>=1.0.0",
+    "pyright>=1.1.0",
+    "pandas>=1.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/batch_evenly"]
+
+[tool.ruff]
+target-version = "py38"
+select = ["I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
